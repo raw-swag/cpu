@@ -31,7 +31,8 @@ import {
   Gauge,
   RefreshCw,
   Award,
-  FileText
+  FileText,
+  Users
 } from 'lucide-react';
 import {
   BarChart,
@@ -1872,7 +1873,8 @@ type NavTab =
   | 'PREEMPTIVE_VS_NON'
   | 'COMPARISON'
   | 'LEARNING'
-  | 'EXPERIMENTS';
+  | 'EXPERIMENTS'
+  | 'ABOUT_US';
 
 export default function App() {
   // Navigation state
@@ -2228,7 +2230,8 @@ export default function App() {
     },
     { id: 'COMPARISON', label: 'Comparison Lab', icon: <BarChart2 className="w-4 h-4" /> },
     { id: 'LEARNING', label: 'Learning Center', icon: <BookOpen className="w-4 h-4" /> },
-    { id: 'EXPERIMENTS', label: 'Experiments', icon: <FlaskConical className="w-4 h-4" /> }
+    { id: 'EXPERIMENTS', label: 'Experiments', icon: <FlaskConical className="w-4 h-4" /> },
+    { id: 'ABOUT_US', label: 'About Us', icon: <Users className="w-4 h-4" /> }
   ];
 
   return (
@@ -4171,6 +4174,111 @@ export default function App() {
                     With Aging Enabled
                   </button>
                 </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ------------------------------------------------------------------
+            TAB 7: ABOUT US
+           ------------------------------------------------------------------ */}
+        {activeTab === 'ABOUT_US' && (
+          <div className="space-y-6 max-w-4xl mx-auto">
+            {/* Header Card */}
+            <div className="bg-white border border-[#E5DEC9] rounded-xl p-6 sm:p-8 shadow-xs">
+              <div className="flex items-center justify-between gap-4 flex-wrap border-b border-[#E5DEC9] pb-4 mb-5">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
+                      Academic Mini Project
+                    </span>
+                    <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-200">
+                      3rd Semester
+                    </span>
+                  </div>
+                  <h1 className="text-2xl font-bold tracking-tight text-[#1C1917]">About Us</h1>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('LAB')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#1C1917] hover:bg-[#38332F] text-[#FAF7F2] transition-colors"
+                >
+                  <Cpu className="w-3.5 h-3.5" />
+                  <span>Open Simulator</span>
+                </button>
+              </div>
+
+              <div className="space-y-3 text-sm text-[#44403C] leading-relaxed">
+                <p>
+                  CPU LAB is an interactive CPU Scheduling Simulator developed as part of our Operating Systems subject mini-project.
+                </p>
+                <p>
+                  The project aims to make CPU scheduling concepts easier to understand through interactive visualizations and step-by-step demonstrations.
+                </p>
+                <p>
+                  Students can explore different CPU scheduling algorithms, observe process execution, understand preemption, visualize Gantt charts, and compare scheduling performance.
+                </p>
+              </div>
+            </div>
+
+            {/* Project Information */}
+            <div className="bg-white border border-[#E5DEC9] rounded-xl p-6 shadow-xs">
+              <h2 className="text-base font-bold text-[#1C1917] mb-4 flex items-center gap-2">
+                <Info className="w-4 h-4 text-amber-700" />
+                <span>Project Information</span>
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="p-3.5 rounded-lg bg-[#FAF7F2] border border-[#E5DEC9]">
+                  <p className="text-[11px] font-medium text-[#78716C] uppercase tracking-wider">Project Name</p>
+                  <p className="text-sm font-semibold text-[#1C1917] mt-0.5">CPU LAB</p>
+                </div>
+                <div className="p-3.5 rounded-lg bg-[#FAF7F2] border border-[#E5DEC9]">
+                  <p className="text-[11px] font-medium text-[#78716C] uppercase tracking-wider">Subject</p>
+                  <p className="text-sm font-semibold text-[#1C1917] mt-0.5">Operating Systems</p>
+                </div>
+                <div className="p-3.5 rounded-lg bg-[#FAF7F2] border border-[#E5DEC9]">
+                  <p className="text-[11px] font-medium text-[#78716C] uppercase tracking-wider">Semester</p>
+                  <p className="text-sm font-semibold text-[#1C1917] mt-0.5">3rd Semester</p>
+                </div>
+                <div className="p-3.5 rounded-lg bg-[#FAF7F2] border border-[#E5DEC9]">
+                  <p className="text-[11px] font-medium text-[#78716C] uppercase tracking-wider">Project Type</p>
+                  <p className="text-sm font-semibold text-[#1C1917] mt-0.5">Academic Mini Project</p>
+                </div>
+                <div className="p-3.5 rounded-lg bg-[#FAF7F2] border border-[#E5DEC9] sm:col-span-2">
+                  <p className="text-[11px] font-medium text-[#78716C] uppercase tracking-wider">Institution</p>
+                  <p className="text-sm font-semibold text-[#1C1917] mt-0.5">
+                    Siddaganga Institute of Technology (SIT), Tumakuru
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Meet Our Team */}
+            <div className="bg-white border border-[#E5DEC9] rounded-xl p-6 shadow-xs">
+              <h2 className="text-base font-bold text-[#1C1917] mb-4 flex items-center gap-2">
+                <Users className="w-4 h-4 text-amber-700" />
+                <span>Meet Our Team</span>
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  { name: 'Saugat Rauniyar', usn: '1SI25CS217', initials: 'SR' },
+                  { name: 'Shambhavi Shreya', usn: '1SI25CS218', initials: 'SS' },
+                  { name: 'Shariya Devi', usn: '1SI25CS219', initials: 'SD' },
+                  { name: 'Shashank E', usn: '1SI25CS220', initials: 'SE' }
+                ].map((member) => (
+                  <div
+                    key={member.usn}
+                    className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5DEC9] flex flex-col items-center text-center transition-all hover:border-[#D6CEBF]"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-semibold text-sm flex items-center justify-center mb-3">
+                      {member.initials}
+                    </div>
+                    <h3 className="text-sm font-bold text-[#1C1917] tracking-tight">{member.name}</h3>
+                    <p className="text-xs font-mono font-medium text-[#78716C] mt-1">
+                      USN: {member.usn}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
