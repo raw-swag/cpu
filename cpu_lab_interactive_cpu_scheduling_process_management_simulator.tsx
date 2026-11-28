@@ -4294,7 +4294,6 @@ export default function App() {
             CPU LAB — Interactive Operating Systems Scheduling Simulator (FCFS • SJF • SRTF •
             Priority • Round Robin)
           </span>
-          <span className="font-mono font-semibold text-[#1C1917]">S4IS01 • Semester 4 • Module 2</span>
         </div>
       </footer>
     </div>
